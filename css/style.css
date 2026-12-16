@@ -89,6 +89,22 @@ a { color: var(--primary); }
 }
 .field-error { color: var(--error); font-size: 0.85rem; }
 
+/* ---- 3D layer (tilt.js drives the transform on .tilt) ---- */
+.tilt-scene { perspective: 900px; }
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  will-change: transform;
+}
+.tilt .kpi .num, .tilt.kpi .num { transform: translateZ(24px); }
+.tilt .lbl { transform: translateZ(12px); }
+.tilt.lifted {
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.5);
+}
+@media (hover: none) {
+  .tilt { transition: none; }
+}
+
 /* App shell */
 .app-header {
   display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem var(--space);
@@ -165,9 +181,11 @@ tbody tr:hover { background: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  .tilt { transform: none !important; }
 }
 @media print {
   .app-header, .sidebar, .toolbar, .pager, .banner, .toast-host { display: none !important; }
   body { background: #fff; color: #000; }
   .table-wrap { box-shadow: none; border: none; }
+  .tilt { transform: none !important; box-shadow: none; }
 }
